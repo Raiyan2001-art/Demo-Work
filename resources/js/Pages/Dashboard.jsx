@@ -33,6 +33,13 @@ export default function Dashboard({ auth, users = [], filters = {} }) {
 
     const hasSearch = (filters.search ?? '').trim() !== '';
 
+    const sendConnectionRequest = (userId) => {
+        router.post(route('connect.send'), {
+            receiver_id: userId,
+            message: 'Hi, let’s connect!',
+        });
+    };
+
     return (
         <AuthenticatedLayout
             user={auth.user}
@@ -102,9 +109,18 @@ export default function Dashboard({ auth, users = [], filters = {} }) {
                                             <p className="text-lg font-medium text-gray-900">
                                                 {user.name}
                                             </p>
+
                                             <p className="text-sm text-gray-600">
                                                 {user.email}
                                             </p>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => sendConnectionRequest(user.id)}
+                                                className="mt-3 rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+                                            >
+                                                Connect
+                                            </button>
                                         </div>
                                     ))}
                                 </div>
